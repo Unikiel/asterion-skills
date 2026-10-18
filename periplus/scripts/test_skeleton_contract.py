@@ -45,4 +45,74 @@ class ImmutableHeadingTests(unittest.TestCase):
         bad=self.good.replace('### Map J \u2013 Example area','### Map J')
         self.assertTrue(any('Map J' in e for e in audit_skeleton(bad)))
 
+
+    def test_schedule_retains_original_parent_level_and_position(self):
+        fixed = get_fixed_headings()
+        self.assertEqual(fixed.count((2, 'Schedule')), 1)
+        self.assertNotIn((1, 'Schedule'), fixed)
+        self.assertLess(fixed.index((1, 'Accommodation')), fixed.index((1, 'Attractions & Schedule')))
+        self.assertLess(fixed.index((3, 'Map J')), fixed.index((2, 'Schedule')))
+        bad = self.good.replace('## Schedule', '# Schedule')
+        self.assertTrue(any('Schedule' in error for error in audit_skeleton(bad)))
+        block = '## Schedule\nFact-based destination-specific visitor information.\n\n'
+        moved = self.good.replace(block, '').replace('# Accommodation', block + '# Accommodation')
+        self.assertTrue(any('Wrong parent' in error and 'Schedule' in error for error in audit_skeleton(moved)))
+
+    def test_exporter_sets_h1_h2_page_breaks(self):
+        from tempfile import TemporaryDirectory
+        from docx import Document
+        from export_brochure import write_docx
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            manuscript = path / 'body.md'
+            manuscript.write_text('# Arrival & Departure\nArrival facts.\n# Accommodation\nHotel facts.\n# Attractions & Schedule\nOverview.\n## Schedule\nPlan facts.\n### Day One\nDaily facts.\n' + 'Visitor information for the formatting fixture. ' * 30, encoding='utf8')
+            dest = path / 'test.docx'
+            write_docx(manuscript, dest, request={'destination':'Nagoya','country':'Japan','start_date':'2027-01-23','end_date':'2027-01-30'})
+            headings = [p for p in Document(dest).paragraphs if p.style.name.startswith('Heading ')]
+            self.assertEqual([p.text for p in headings if p.style.name == 'Heading 1'], ['Arrival & Departure', 'Accommodation', 'Attractions & Schedule'])
+            for p in headings:
+                self.assertEqual(bool(p.paragraph_format.page_break_before), p.style.name in ('Heading 1','Heading 2'))
+
+    def test_pagination_gate_rejects_h2_without_break(self):
+        from tempfile import TemporaryDirectory
+        from docx import Document
+        from media_utils import verify_heading_pagination
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'test.docx'
+            doc = Document()
+            h1 = doc.add_heading('Arrival & Departure', level=1)
+            h1.paragraph_format.page_break_before = True
+            doc.add_heading('Arrival', level=2)
+            doc.save(path)
+            with self.assertRaisesRegex(RuntimeError, 'Heading 2'):
+                verify_heading_pagination(path, Path(tmp) / 'unused.pdf')
+
+    def test_pdf_gate_checks_separate_h2_destination_page(self):
+        from tempfile import TemporaryDirectory
+        from docx import Document
+        from media_utils import verify_heading_pagination
+        import fitz
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            doc = Document()
+            for text, level in [('Arrival & Departure', 1), ('Arrival', 2)]:
+                doc.add_heading(text, level=level).paragraph_format.page_break_before = True
+            doc.save(path / 'test.docx')
+            pdf = fitz.open()
+            page = pdf.new_page()
+            page.insert_text((72, 80), 'Arrival & Departure')
+            page.insert_text((72, 110), 'Arrival')
+            pdf.set_toc([[1, 'Arrival & Departure', 1], [2, 'Arrival', 1]])
+            pdf.save(path / 'bad.pdf')
+            pdf.close()
+            with self.assertRaisesRegex(RuntimeError, 'shares a page'):
+                verify_heading_pagination(path / 'test.docx', path / 'bad.pdf')
+            pdf = fitz.open()
+            pdf.new_page().insert_text((72, 80), 'Arrival & Departure')
+            pdf.new_page().insert_text((72, 80), 'Arrival')
+            pdf.set_toc([[1, 'Arrival & Departure', 1], [2, 'Arrival', 2]])
+            pdf.save(path / 'good.pdf')
+            pdf.close()
+            verify_heading_pagination(path / 'test.docx', path / 'good.pdf')
+
 if __name__=='__main__':unittest.main()

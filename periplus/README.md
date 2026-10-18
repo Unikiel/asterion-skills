@@ -1,4 +1,4 @@
-# Periplus v2.7.0
+# Periplus v2.8.1
 
 Automatically research and publish a complete Seven Ninths Travel Brochure. All skill documentation and bundled examples are English. Traveler requests may be written in Chinese, English, Japanese or any other language. Generated narration defaults to Simplified Chinese (`zh-CN`) and follows an explicitly requested alternative language.
 
@@ -19,7 +19,7 @@ Do not require service numbers. Research specific date-applicable services, allo
 ## Publication contract
 
 - Generate DOCX and a matching PDF by default. Keep ALL original Master Skeleton topics and heading levels; do not rename, merge, delete, reorder, or abbreviate them. Only the approved typo correction `Around Aera` -> `Around Area` is allowed. Record non-applicable transport-specific headings factually without deleting the skeleton.
-- Preserve the exact historical A4 cover geometry (no creative redesign), genuine clickable three-level page-numbered Content, centered `Seven Ninths Travel Brochure` header and current/total footer on non-cover pages. Start H1 on new pages; allow H2 to flow like the Kobe original.
+- Preserve the exact historical A4 cover geometry (no creative redesign), genuine clickable three-level page-numbered Content, centered `Seven Ninths Travel Brochure` header and current/total footer on non-cover pages. Start EVERY H1 and H2 on new pages; H3 may flow. Schedule remains H2 under Attractions & Schedule in its original position.
 - Use Oswald for Western text and readable CJK fonts for Chinese/Japanese. Verify real PDF fonts; font files are not bundled.
 - Every attraction, nested facility, shopping venue, dining venue and hotel needs a corresponding licensed real photo in its own card. Hotels also need a separate access map. Register and reconcile ENTRY_CATALOGUE and MEDIA_MANIFEST.
 - Embed actual geographic maps for every Map A/B/etc. URLs alone do not count. Keep credits and reuse permissions.
@@ -64,7 +64,7 @@ Before FINAL, verify compulsory Skeleton coverage and per-entry photo coverage w
 - Lock all historical Master Skeleton headings, their spelling and hierarchy; preserve all topical categories and move process-only appendices to private QA files.
 - Adopt the user-approved spelling `Around Area`; older `Around Aera` is invalid in newly published material.
 - Mandate English-first, Chinese-second venue titles; default Simplified Chinese narrative with optional multilingual passages and Japanese name/pronunciation records.
-- Keep H1 chapter page breaks but let H2 flow like the Kobe reference; restore the reference cover and exclude it from running header/footer numbering.
+- Historical v2.6 pagination (superseded by current requirements): keep H1 chapter page breaks but let H2 flow like the Kobe reference; restore the reference cover and exclude it from running header/footer numbering.
 - Strengthen embedded-photo per-entry, geographic map, and no-internal-reasoning gates; unfulfilled items block FINAL.
 - Synchronize `SKILL.md`, README/INSTALL/version metadata, reference contracts, prompts, publication code, and release tests.
 
@@ -75,3 +75,9 @@ Before FINAL, verify compulsory Skeleton coverage and per-entry photo coverage w
 - Add browser capture helper and deterministic acceptance checks for map provenance and image-only bibliography links.
 - Preserve native screenshot pixels in both final formats; reject PDF export downsampling.
 - Enforce actual print size for small native photo insets (>=240 ppi) rather than artificially enlarging them to a pixel threshold; verify physical placement in both final formats.
+
+## v2.8.1 - Restore original Schedule structure (2026-10-18)
+
+- Roll back the Schedule promotion and relocation introduced in v2.8.0: retain Schedule as H2 under Attractions & Schedule after Attractions and the area maps.
+- Preserve mandatory new-page starts for EVERY H1 and H2 in DOCX and PDF; H3 may flow.
+- Restore the original seven-chapter order across template, prompts, exporter and structural checks.

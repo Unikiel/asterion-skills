@@ -11,7 +11,8 @@ interface:
     concrete transport services with preceding-activity and connection buffers. Make
     Tours experiential and Tickets & Prices a pass/combination-discount catalogue;
     keep internal reasoning and default budgets out of the guide. Keep all skill instructions
-    and examples in English.
+    and examples in English. Every H1 and H2 must start a new page. Keep Schedule
+    as H2 under Attractions & Schedule in its original position after the area maps.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

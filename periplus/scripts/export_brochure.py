@@ -265,7 +265,7 @@ def write_docx(markdown: Path, dest: Path, *, request=None, page_map=None):
             level = min(4, int(tok.tag[1])); current = doc.add_heading(level=level)
             if pos in heading_ids:
                 bookmark(current, heading_ids[pos])
-                if level == 1: current.paragraph_format.page_break_before = True
+                if level in (1, 2): current.paragraph_format.page_break_before = True
         elif typ == 'paragraph_open':
             if cell is not None:
                 current = cell.paragraphs[0] if not cell.paragraphs[0].text else cell.add_paragraph()

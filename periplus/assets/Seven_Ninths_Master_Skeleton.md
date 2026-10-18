@@ -7,7 +7,7 @@
 
 > Require at least one corresponding photograph for every attraction, nested facility, shopping venue, restaurant, cafe, bar, and hotel. A map does not substitute for a photograph. Tours emphasize experiences and themes; Tickets & Prices covers passes, combined tickets, and combination discounts, never an estimated trip budget. Keep internal rules, eligibility labels, and reasoning monologues out of the reader-facing brochure. Nearby-area headings contain only place names.
 
-> Mandatory layout: **Heading 1 chapters start on new pages, while Heading 2 and Heading 3 flow as in the Kobe original.** Embed actual source-traceable images and geographic maps for each mapped area and important attraction; URL placeholders are insufficient. Arrival and departure may use any actual mode or combination of modes. Use the user-specified hotel directly.
+> Mandatory layout: **Every Heading 1 and Heading 2 starts on a new page; Heading 3 may flow with the body. Schedule remains Heading 2 under Attractions & Schedule in its original position after Attractions and the area maps.** Embed actual source-traceable images and geographic maps for each mapped area and important attraction; URL placeholders are insufficient. Arrival and departure may use any actual mode or combination of modes. Use the user-specified hotel directly.
 
 > This unified skeleton derives from the existing **Nagoya 2024 / Kobe 2025 / Tokyo 2026** brochures.\
 > Preserve every first-level, second-level, and functional module inherited from those brochures, abstracting repeated content into a reusable structure.\

@@ -1,8 +1,8 @@
-# Immutable Master Skeleton and publication integrity contract — v2.7.0
+# Immutable Master Skeleton and publication integrity contract — v2.8.1
 
 ## Source precedence
 
-1. Explicit current traveler instructions are controlling. Ask for consent before changing any locked historical heading. The traveler has explicitly approved only the typo correction `Around Aera` -> `Around Area` and the new display ordering for bilingual titles.
+1. Explicit current traveler instructions are controlling. Ask for consent before changing any locked historical heading. The traveler has approved the typo correction `Around Aera` -> `Around Area`, English-first bilingual titles, and mandatory new pages for H1 and H2. Schedule retains its original H2 level and position under Attractions & Schedule; its former promotion and relocation have been rolled back.
 2. The authoritative heading inventory is `assets/Seven_Ninths_Master_Skeleton.md`, derived from the three historic user brochures and adjusted only for approved corrections.
 3. The Kobe reference is a binding **presentation and coverage exemplar**, not a source for destination facts. A new destination needs independent research. The skill may add more detailed sub-entries, but cannot delete or rename any locked heading.
 
@@ -27,7 +27,7 @@
 
 - Reproduce the original restrained JAPAN / destination / dates cover: top hairline rule and small red disc. Do not insert editorial slogans, marketing badges or decorative page titles.
 - In the Kobe/Nagoya/Tokyo reference, the front cover has no running textual header/footer. Content and body pages have centered `Seven Ninths Travel Brochure`, thin rule, and current/total page numbers excluding the cover.
-- Start the principal H1 chapters on new pages; keep H2/H3 in normal flow with `keep-with-next`. Forcing every H2 onto a new page violates the Kobe layout. Use actual A4 document typography, not full-screen slides or cards.
+- Start EVERY H1 and H2 on a new page with `page_break_before=True` and `keep-with-next`; H3 may flow normally. This explicit user-approved pagination overrides the Kobe example. Use actual A4 document typography, not full-screen slides or cards.
 - Oswald is mandatory for Latin/western glyphs in the title, text, headings, TOC, running furniture and page numbers; CJK fonts must support Chinese and Japanese text and be visually inspected. Never distribute Oswald font binaries in the package.
 - The TOC is a genuine updateable, page-numbered, clickable three-level Word field and corresponding PDF navigation, with page numbers verified against the final PDF pagination; no manually typed text-only TOC.
 - Format final names as `YYYY.EnglishCountry.EnglishCity.MMDD-MMDD[.MMDD-MMDD...].docx` and `.pdf`, preserving ALL disconnected date periods.

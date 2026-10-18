@@ -213,24 +213,28 @@ def verify_heading_pagination(docx_path,pdf_path):
     doc=Document(docx_path)
     headings=[]
     for p in doc.paragraphs:
-        if p.style.name != 'Heading 1': continue
+        if p.style.name not in ('Heading 1', 'Heading 2'): continue
         if not p.paragraph_format.page_break_before:
             raise RuntimeError(f'Missing new-page rule for {p.style.name}: {p.text}')
-        headings.append((1, p.text))
-    if not headings:raise RuntimeError('No Heading 1 found for page-break audit')
+        headings.append((int(p.style.name.rsplit(' ', 1)[1]), p.text))
+    if not headings:raise RuntimeError('No Heading 1/2 found for page-break audit')
     pdf=fitz.open(str(pdf_path))
     try:
         outline=pdf.get_toc()
         next_at=0
+        used_pages=set()
         for level, heading in headings:
             found=False
             for j in range(next_at,len(outline)):
                 outline_level,outline_heading,page_number = outline[j][:3]
                 if outline_level == level and outline_heading.strip() == heading.strip():
+                    if page_number in used_pages:
+                        raise RuntimeError(f'Heading {level} shares a page with another H1/H2 instead of starting a new page: {heading}')
                     target=pdf[page_number-1]
                     matches=target.search_for(heading[:min(len(heading),70)])
                     if not matches or not any(rect.y0 <= 175 for rect in matches):
                         raise RuntimeError(f'Heading {level} does not start near top of destination page {page_number}: {heading}')
+                    used_pages.add(page_number)
                     next_at=j+1;found=True;break
             if not found:
                 raise RuntimeError(f'Heading missing from PDF outline, cannot certify page start: {heading}')

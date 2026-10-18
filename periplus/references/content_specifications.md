@@ -73,4 +73,4 @@ Real, source-verified licensed photos and actual sourced geographic maps must be
 
 ## Pagination obligations
 
-Heading 1 chapters start on new pages; Heading 2 continues within normal page flow (as in the Kobe sample). Never create isolated heading-only pages.
+Every Heading 1 AND Heading 2 MUST start on a new page in DOCX and PDF. Heading 3 may flow normally. The user-approved baseline overrides the old Kobe pagination. Never create isolated heading-only pages.

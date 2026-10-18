@@ -39,7 +39,7 @@ Structural section headings MUST retain their inherited English labels, spelling
 
 ### Reference-faithful pagination
 
-Set `page_break_before=True` for main `Heading 1` chapters. Do not automatically break before `Heading 2` or `Heading 3`: in the original Kobe guide multiple lower-level headings share pages and flow naturally. Keep headings attached to their following content and check for orphans. Confirm by rendering every page.
+Set `page_break_before=True` for EVERY `Heading 1` and `Heading 2`. `Heading 3` may flow naturally. This explicit user-approved requirement supersedes the older Kobe pagination. Schedule retains its original H2 level and position within Attractions & Schedule, after Attractions and the area maps. Keep headings attached to their following content and check for orphans. Confirm by rendering every page.
 
 ### Publication media
 
