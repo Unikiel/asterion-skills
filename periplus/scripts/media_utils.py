@@ -207,34 +207,54 @@ def audit_media(project, text, request):
             errors.append(f'Area section {mh} map not embedded in manuscript')
     return errors
 
+def heading_page_rules(doc):
+    """Yield H1/H2 paragraphs and whether each starts a new page."""
+    from docx.text.paragraph import Paragraph
+
+    previous_level = None
+    for block in doc.iter_inner_content():
+        if not isinstance(block, Paragraph):
+            previous_level = None
+            continue
+        style = block.style.name
+        if style in ('Heading 1', 'Heading 2'):
+            level = int(style[-1])
+            yield block, level, level == 1 or previous_level != 1
+            previous_level = level
+        elif block.text.strip() or block._p.xpath('.//w:drawing | .//w:pict | .//w:object | .//w:br[@w:type="page"]'):
+            previous_level = None
+
+
 def verify_heading_pagination(docx_path,pdf_path):
     from docx import Document
     import fitz
     doc=Document(docx_path)
-    headings=[]
-    for p in doc.paragraphs:
-        if p.style.name not in ('Heading 1', 'Heading 2'): continue
-        if not p.paragraph_format.page_break_before:
-            raise RuntimeError(f'Missing new-page rule for {p.style.name}: {p.text}')
-        headings.append((int(p.style.name.rsplit(' ', 1)[1]), p.text))
+    headings = []
+    for paragraph, level, starts_page in heading_page_rules(doc):
+        if bool(paragraph.paragraph_format.page_break_before) != starts_page:
+            expected = 'a new page' if starts_page else 'the same page as its parent'
+            raise RuntimeError(f'Heading {level} must start on {expected}: {paragraph.text}')
+        headings.append((level, paragraph.text, starts_page))
     if not headings:raise RuntimeError('No Heading 1/2 found for page-break audit')
     pdf=fitz.open(str(pdf_path))
     try:
         outline=pdf.get_toc()
         next_at=0
-        used_pages=set()
-        for level, heading in headings:
+        previous_page = 0
+        for level, heading, starts_page in headings:
             found=False
             for j in range(next_at,len(outline)):
                 outline_level,outline_heading,page_number = outline[j][:3]
                 if outline_level == level and outline_heading.strip() == heading.strip():
-                    if page_number in used_pages:
+                    if starts_page and page_number <= previous_page:
                         raise RuntimeError(f'Heading {level} shares a page with another H1/H2 instead of starting a new page: {heading}')
+                    if not starts_page and page_number != previous_page:
+                        raise RuntimeError(f'Heading {level} must share a page with its parent: {heading}')
                     target=pdf[page_number-1]
                     matches=target.search_for(heading[:min(len(heading),70)])
-                    if not matches or not any(rect.y0 <= 175 for rect in matches):
+                    if not matches or (starts_page and not any(rect.y0 <= 175 for rect in matches)):
                         raise RuntimeError(f'Heading {level} does not start near top of destination page {page_number}: {heading}')
-                    used_pages.add(page_number)
+                    previous_page = page_number
                     next_at=j+1;found=True;break
             if not found:
                 raise RuntimeError(f'Heading missing from PDF outline, cannot certify page start: {heading}')

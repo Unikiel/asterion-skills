@@ -1,4 +1,4 @@
-# Periplus v2.8.1
+# Periplus v2.8.2
 
 Automatically research and publish a complete Seven Ninths Travel Brochure. All skill documentation and bundled examples are English. Traveler requests may be written in Chinese, English, Japanese or any other language. Generated narration defaults to Simplified Chinese (`zh-CN`) and follows an explicitly requested alternative language.
 
@@ -19,7 +19,7 @@ Do not require service numbers. Research specific date-applicable services, allo
 ## Publication contract
 
 - Generate DOCX and a matching PDF by default. Keep ALL original Master Skeleton topics and heading levels; do not rename, merge, delete, reorder, or abbreviate them. Only the approved typo correction `Around Aera` -> `Around Area` is allowed. Record non-applicable transport-specific headings factually without deleting the skeleton.
-- Preserve the exact historical A4 cover geometry (no creative redesign), genuine clickable three-level page-numbered Content, centered `Seven Ninths Travel Brochure` header and current/total footer on non-cover pages. Start EVERY H1 and H2 on new pages; H3 may flow. Schedule remains H2 under Attractions & Schedule in its original position.
+- Preserve the exact historical A4 cover geometry (no creative redesign), genuine clickable three-level page-numbered Content, centered `Seven Ninths Travel Brochure` header and current/total footer on non-cover pages. Start each H1 on a new page. Keep an H2 immediately following its parent H1 on the same page when no visible content intervenes. Start all other H2s on a new page. H3 may flow. Schedule remains H2 under Attractions & Schedule in its original position.
 - Use Oswald for Western text and readable CJK fonts for Chinese/Japanese. Verify real PDF fonts; font files are not bundled.
 - Every attraction, nested facility, shopping venue, dining venue and hotel needs a corresponding licensed real photo in its own card. Hotels also need a separate access map. Register and reconcile ENTRY_CATALOGUE and MEDIA_MANIFEST.
 - Embed actual geographic maps for every Map A/B/etc. URLs alone do not count. Keep credits and reuse permissions.

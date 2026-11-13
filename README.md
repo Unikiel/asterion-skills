@@ -86,7 +86,7 @@ references are deferred rather than rewritten blindly. See
 
 ### <a id="skill-periplus"></a>🧭 Periplus
 
-Periplus 2.8.1 researches a destination and writes a complete Seven Ninths
+Periplus 2.8.2 researches a destination and writes a complete Seven Ninths
 Travel Brochure in the same request. The required inputs are the destination,
 the trip dates, the outbound origin, the return destination, and the outbound
 and return transport. Each leg may be flight, rail, bus, ferry, driving, or a
@@ -113,7 +113,7 @@ Its workflow supports:
 - A day-by-day Schedule kept as a level-2 heading under Attractions & Schedule, after the attractions and area maps
 - Finished DOCX and PDF named from the year, country, city, and every date period
 - The historical cover, a real three-level contents table, a centered brochure header on content pages, and page numbers that exclude the cover
-- A new page for every level-1 and level-2 heading; level-3 headings stay in the page flow
+- A new page for every level-1 heading, and for a level-2 heading unless it immediately follows its parent with no visible content between them; level-3 headings stay in the page flow
 - English text in Oswald, with Chinese and Japanese on a CJK font
 - A local Codex runner, `scripts/generate.py`, when the skill is invoked from the command line
 
@@ -421,14 +421,14 @@ python amber-kernel/scripts/run_tests.py
 
 ## 🧭 Periplus output model
 
-A finished Periplus 2.8.1 run produces a trip project whose public files are named from the year, country, city, and every date period:
+A finished Periplus 2.8.2 run produces a trip project whose public files are named from the year, country, city, and every date period:
 
 - `2026.Japan.Tokyo.0711-0712.0717-0719.docx`
 - `2026.Japan.Tokyo.0711-0712.0717-0719.pdf`
 
 The internal manuscript stays at `exports/Seven_Ninths_Travel_Brochure.md`. A public Markdown copy uses the same date-based filename only when the traveler asks for Markdown.
 
-The guide keeps the historical Seven Ninths cover, which has no running header or footer. Content pages have a clickable three-level contents table with real page numbers, the centered header **Seven Ninths Travel Brochure**, and a current/total page footer. Every level-1 and level-2 heading starts a new page. Level-3 headings continue in the page flow. Schedule stays a level-2 heading under Attractions & Schedule, after the attractions and area maps. Venue titles are English first, then Chinese. Each catalogue entry has its own licensed photo. Area maps and hotel access maps are native Google Maps screenshots, and the PDF keeps those pixels. The end-of-guide link list covers destination and Around Area travel resources. Image credits stay beside each picture and in `research/MEDIA_MANIFEST.json`. English text uses Oswald. Planning notes and quality reports stay in `research/`.
+The guide keeps the historical Seven Ninths cover, which has no running header or footer. Content pages have a clickable three-level contents table with real page numbers, the centered header **Seven Ninths Travel Brochure**, and a current/total page footer. Every level-1 heading starts a new page. A level-2 heading stays on that page when it immediately follows its parent and no visible content comes between them; every other level-2 heading starts a new page. Level-3 headings continue in the page flow. Schedule stays a level-2 heading under Attractions & Schedule, after the attractions and area maps. Venue titles are English first, then Chinese. Each catalogue entry has its own licensed photo. Area maps and hotel access maps are native Google Maps screenshots, and the PDF keeps those pixels. The end-of-guide link list covers destination and Around Area travel resources. Image credits stay beside each picture and in `research/MEDIA_MANIFEST.json`. English text uses Oswald. Planning notes and quality reports stay in `research/`.
 
 Working files may include a normalized request, a task record, an evidence ledger, an entry catalogue, and a quality report. A supplied booked hotel is the travel base. Hotel and transport recommendations stay labeled as unbooked.
 
@@ -461,7 +461,8 @@ keep observed vault conventions distinguishable from adopted ones.
 
 When proposing changes to Periplus, keep autonomous brochure generation, the
 locked Master Skeleton headings, Schedule under Attractions & Schedule, a new
-page for every level-1 and level-2 heading, source traceability, one licensed
+page for every level-1 heading and for level-2 headings that do not immediately
+follow their parent, source traceability, one licensed
 photo per catalogue entry, native Google Maps screenshots, date-period
 filenames, and the DOCX plus PDF completion gate. Do not turn a missing
 journey endpoint, an unreadable source, or a failed export into invented facts

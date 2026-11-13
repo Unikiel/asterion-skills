@@ -265,7 +265,6 @@ def write_docx(markdown: Path, dest: Path, *, request=None, page_map=None):
             level = min(4, int(tok.tag[1])); current = doc.add_heading(level=level)
             if pos in heading_ids:
                 bookmark(current, heading_ids[pos])
-                if level in (1, 2): current.paragraph_format.page_break_before = True
         elif typ == 'paragraph_open':
             if cell is not None:
                 current = cell.paragraphs[0] if not cell.paragraphs[0].text else cell.add_paragraph()
@@ -316,6 +315,9 @@ def write_docx(markdown: Path, dest: Path, *, request=None, page_map=None):
             for key in ('ascii', 'hAnsi', 'cs'): fonts.set(qn('w:' + key), WESTERN_FONT)
             fonts.set(qn('w:eastAsia'), EAST_ASIAN_FONT)
     compression=OxmlElement('w:doNotAutoCompressPictures');compression.set(qn('w:val'),'true');doc.settings._element.append(compression)
+    from media_utils import heading_page_rules
+    for paragraph, _, starts_page in heading_page_rules(doc):
+        paragraph.paragraph_format.page_break_before = starts_page
     dest.parent.mkdir(parents=True, exist_ok=True); doc.save(dest)
     return toc
 
@@ -395,9 +397,29 @@ def export_project(project: Path, formats=None):
     from reader_qa import audit_reader_text, audit_transport_plan
     problems = audit_reader_text(source.read_text(encoding='utf8'), request) + audit_transport_plan(project, source.read_text(encoding='utf8'), request)
     if problems: raise RuntimeError('Reader/transport QA failed: ' + '; '.join(problems[:12]))
+    from media_utils import audit_media
+    media_errors = audit_media(project, source.read_text(encoding='utf8'), request)
+    if media_errors:
+        raise RuntimeError('Media QA failed: ' + '; '.join(media_errors[:12]))
     stem = publication_stem(request)
-    docx = project/'exports'/f'{stem}.docx'
-    pdf_file = project/'exports'/f'{stem}.pdf'
+    with tempfile.TemporaryDirectory(prefix='periplus-export-', dir=source.parent) as tmp:
+        staged = Path(tmp)
+        render_brochure(project, source, staged / f'{stem}.docx', staged / f'{stem}.pdf', request)
+        results = []
+        for ext in ('docx', 'pdf', 'md'):
+            if ext not in formats:
+                continue
+            target = source.parent / f'{stem}.{ext}'
+            if ext == 'md':
+                shutil.copy2(source, target)
+            else:
+                (staged / target.name).replace(target)
+            results.append(target)
+    return results
+
+
+def render_brochure(project, source, docx, pdf_file, request):
+    from media_utils import verify_published_media
     try:
         import fitz
     except ImportError as ex:
@@ -414,16 +436,7 @@ def export_project(project: Path, formats=None):
         pdf.close(); pages = observed
     else:
         raise RuntimeError('TOC pagination did not stabilize after 4 iterations')
-    # Publication invariant: real images and maps must be physically embedded, not just linked.
-    from media_utils import verify_published_media
     verify_published_media(project, source, docx, pdf_file)
-    results = []
-    if 'docx' in formats: results.append(docx)
-    if 'pdf' in formats: results.append(pdf_file)
-    if 'md' in formats:
-        public_md = project/'exports'/f'{stem}.md'
-        shutil.copy2(source, public_md); results.append(public_md)
-    return results
 
 
 def main():

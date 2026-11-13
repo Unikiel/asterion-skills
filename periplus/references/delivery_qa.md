@@ -1,6 +1,6 @@
 # QA and Release Gates
 
-Do not label output **FINAL** unless it passes all relevant gates. The scripts enforce structural/procedural checks only; editorial and factual accuracy still require human/agent review and source validation.
+Release output only after it passes all relevant gates. When any required venue photo or map is missing, keep incomplete documents private and report the blocker. Provide a text-only edition only when the traveler explicitly requests one. The scripts enforce structural/procedural checks only; editorial and factual accuracy still require human/agent review and source validation.
 
 ## Date/naming gate
 
@@ -76,7 +76,7 @@ Requests may use any language, including Chinese; guide narrative defaults to Si
 - [ ] Arrival & Departure reflect ACTUAL outbound + return modes; flight is optional. Rail/coach/ferry/driving/mixed segments must be properly planned.
 - [ ] If `hotel` is supplied, brochure contains the exact provided name/address and hotel-to-terminal directions; if missing, recommendations are UNBOOKED.
 - [ ] Actual licensed/source-backed photographs and actual geographic map images in both DOCX/PDF, not just hyperlinks. `MEDIA_MANIFEST.json` complete and physical DOCX/PDF image audit passed.
-- [ ] EVERY Heading 1 and Heading 2 starts a new page in both DOCX and PDF; Heading 3 may flow. Verify no orphaned headings or isolated heading-only pages.
+- [ ] Start each H1 on a new page. Keep an H2 immediately following its parent H1 on the same page when no visible content intervenes. Start all other H2s on a new page. H3 may flow. Check both DOCX and PDF. Verify no orphaned headings or isolated heading-only pages.
 - [ ] Schedule remains H2 under Attractions & Schedule after Attractions and the maps; it is not a standalone H1 before Accommodation.
 
 ## Mandatory map and final-link audit

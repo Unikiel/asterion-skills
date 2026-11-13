@@ -65,13 +65,13 @@ class ImmutableHeadingTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             path = Path(tmp)
             manuscript = path / 'body.md'
-            manuscript.write_text('# Arrival & Departure\nArrival facts.\n# Accommodation\nHotel facts.\n# Attractions & Schedule\nOverview.\n## Schedule\nPlan facts.\n### Day One\nDaily facts.\n' + 'Visitor information for the formatting fixture. ' * 30, encoding='utf8')
+            manuscript.write_text('# Arrival & Departure\n\n<!-- Hidden note -->\n\n## Arrival\nArrival facts.\n# Accommodation\nHotel facts.\n# Attractions & Schedule\nOverview.\n## Schedule\nPlan facts.\n### Day One\nDaily facts.\n' + 'Visitor information for the formatting fixture. ' * 30, encoding='utf8')
             dest = path / 'test.docx'
             write_docx(manuscript, dest, request={'destination':'Nagoya','country':'Japan','start_date':'2027-01-23','end_date':'2027-01-30'})
             headings = [p for p in Document(dest).paragraphs if p.style.name.startswith('Heading ')]
             self.assertEqual([p.text for p in headings if p.style.name == 'Heading 1'], ['Arrival & Departure', 'Accommodation', 'Attractions & Schedule'])
             for p in headings:
-                self.assertEqual(bool(p.paragraph_format.page_break_before), p.style.name in ('Heading 1','Heading 2'))
+                self.assertEqual(bool(p.paragraph_format.page_break_before), p.style.name in ('Heading 1','Heading 2') and p.text != 'Arrival')
 
     def test_pagination_gate_rejects_h2_without_break(self):
         from tempfile import TemporaryDirectory
@@ -82,6 +82,7 @@ class ImmutableHeadingTests(unittest.TestCase):
             doc = Document()
             h1 = doc.add_heading('Arrival & Departure', level=1)
             h1.paragraph_format.page_break_before = True
+            doc.add_paragraph('Arrival facts.')
             doc.add_heading('Arrival', level=2)
             doc.save(path)
             with self.assertRaisesRegex(RuntimeError, 'Heading 2'):
@@ -96,6 +97,8 @@ class ImmutableHeadingTests(unittest.TestCase):
             path = Path(tmp)
             doc = Document()
             for text, level in [('Arrival & Departure', 1), ('Arrival', 2)]:
+                if level == 2:
+                    doc.add_paragraph('Arrival facts.')
                 doc.add_heading(text, level=level).paragraph_format.page_break_before = True
             doc.save(path / 'test.docx')
             pdf = fitz.open()
@@ -114,5 +117,13 @@ class ImmutableHeadingTests(unittest.TestCase):
             pdf.save(path / 'good.pdf')
             pdf.close()
             verify_heading_pagination(path / 'test.docx', path / 'good.pdf')
+
+            doc = Document()
+            doc.add_heading('Arrival & Departure', level=1).paragraph_format.page_break_before = True
+            doc.add_heading('Arrival', level=2).paragraph_format.page_break_before = False
+            doc.save(path / 'adjacent.docx')
+            verify_heading_pagination(path / 'adjacent.docx', path / 'bad.pdf')
+            with self.assertRaisesRegex(RuntimeError, 'must share a page'):
+                verify_heading_pagination(path / 'adjacent.docx', path / 'good.pdf')
 
 if __name__=='__main__':unittest.main()
