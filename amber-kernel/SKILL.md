@@ -5,6 +5,8 @@ description: Operate Obsidian vaults in place with parse for incoming ideas and 
 
 # Amber Kernel
 
+**Release: 1.0.** Read the canonical `VERSION` file.
+
 Operate the user's Obsidian vault while preserving their intent, voice, conventions, graph integrity, and local-first privacy. Do not impose a second-brain framework or infer a taxonomy from folder names alone.
 
 Existing vaults are adopted in place. Routine work never creates, renames, merges, or deletes directories. Requested file moves and intake batches may use existing destinations after a dry-run mapping and reference checks. Empty-vault bootstrap and explicitly requested structural redesign are separate tasks.

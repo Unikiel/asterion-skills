@@ -128,6 +128,9 @@ asterion-skills/
 ├── LICENSE.md
 ├── bigbang/
 │   ├── SKILL.md
+│   ├── VERSION
+│   ├── install_codex.ps1
+│   ├── install_codex.sh
 │   ├── agents/
 │   │   └── openai.yaml
 │   ├── assets/
@@ -139,6 +142,9 @@ asterion-skills/
 │       └── start-from-scratch-workflow.md
 ├── amber-kernel/
 │   ├── SKILL.md
+│   ├── VERSION
+│   ├── install_codex.ps1
+│   ├── install_codex.sh
 │   ├── agents/
 │   │   └── openai.yaml
 │   ├── assets/
@@ -295,9 +301,26 @@ Do not copy only `SKILL.md`. BigBang and Amber Kernel rely on their
 `references/` files. Periplus also relies on `prompts/`, `examples/`,
 `assets/`, and `scripts/`.
 
-Periplus includes `install_codex.ps1` and `install_codex.sh` for installing a
-packaged ZIP into the local Codex skills directory. Inside this repository,
-copying the `periplus/` folder is the install path. Rendering the brochure
+Each skill includes `install_codex.ps1` and `install_codex.sh`. The script
+installs that skill's packaged ZIP into the local Codex skills directory,
+backs up an existing copy, and checks that `SKILL.md` is present. The ZIP
+must contain that skill's folder.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\bigbang\install_codex.ps1 -Zip .\BigBang_Skill_v3.0.zip
+powershell -ExecutionPolicy Bypass -File .\amber-kernel\install_codex.ps1 -Zip .\Amber_Kernel_Skill_v1.0.zip
+powershell -ExecutionPolicy Bypass -File .\periplus\install_codex.ps1 -Zip .\Periplus_Skill_v2.8.4.zip
+```
+
+```bash
+bash ./bigbang/install_codex.sh ./BigBang_Skill_v3.0.zip
+bash ./amber-kernel/install_codex.sh ./Amber_Kernel_Skill_v1.0.zip
+bash ./periplus/install_codex.sh ./Periplus_Skill_v2.8.4.zip
+```
+
+Inside this repository, copying the skill folder is the install path. The
+installers do not install runtime tools and do not start a skill run.
+Rendering a Periplus brochure
 needs Python with `python-docx`, `markdown-it-py`, `Pillow`, and `pymupdf`,
 plus LibreOffice for DOCX-to-PDF. English type is Oswald; install that font
 on the rendering computer before publishing. The command-line runner also
