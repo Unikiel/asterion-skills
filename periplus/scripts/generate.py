@@ -317,7 +317,7 @@ def main(argv=None) -> int:
     from export_brochure import export_project
     try:
         produced = export_project(project, formats=data["customization"]["formats"])
-        print("[periplus] Published: " + ", ".join(str(p) for p in produced), flush=True)
+        print("[periplus] Exported locally: " + ", ".join(str(p) for p in produced), flush=True)
     except Exception as ex:
         print(f"ERROR: document export failed: {ex}. Status remains IN_PROGRESS.", file=sys.stderr)
         return 6
@@ -333,7 +333,7 @@ def main(argv=None) -> int:
     meta["release_status"] = "FINAL"
     meta["published_utc"] = now_iso()
     metadata.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[periplus] COMPLETE — {project / 'exports'}")
+    print(f"[periplus] LOCAL EXPORT COMPLETE — {project / 'exports'}")
     return 0
 
 

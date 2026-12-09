@@ -1,4 +1,4 @@
-# Periplus v2.8.2
+# Periplus v2.8.4
 
 Automatically research and publish a complete Seven Ninths Travel Brochure. All skill documentation and bundled examples are English. Traveler requests may be written in Chinese, English, Japanese or any other language. Generated narration defaults to Simplified Chinese (`zh-CN`) and follows an explicitly requested alternative language.
 
@@ -35,6 +35,8 @@ For Tokyo stays on July 11-12 and July 17-19, the actual outputs are:
 ```
 
 Read `references/filename_and_date_periods.md` for cross-year rules. The stable internal manuscript is `exports/Seven_Ninths_Travel_Brochure.md`; explicitly requested public Markdown uses the same date-based filename as other outputs.
+
+In chat, complete the download gate in `references/delivery_qa.md`. A local export is not a chat attachment.
 
 ## Install and run
 
@@ -81,3 +83,8 @@ Before FINAL, verify compulsory Skeleton coverage and per-entry photo coverage w
 - Roll back the Schedule promotion and relocation introduced in v2.8.0: retain Schedule as H2 under Attractions & Schedule after Attractions and the area maps.
 - Preserve mandatory new-page starts for EVERY H1 and H2 in DOCX and PDF; H3 may flow.
 - Restore the original seven-chapter order across template, prompts, exporter and structural checks.
+
+## v2.8.4 - Whole-brochure visuals
+
+- Plan, source, embed and review relevant photos and illustrations across the entire guide, with topic-by-topic editorial coverage checks.
+- Retain verified chat delivery, per-venue photo and map requirements, and same-page treatment for an H2 immediately following its parent H1.

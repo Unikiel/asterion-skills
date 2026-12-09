@@ -81,4 +81,3 @@ class TripDateTests(unittest.TestCase):
             self.assertEqual([p.name for p in outputs],['2026.Japan.Tokyo.0711-0712.0717-0719.docx','2026.Japan.Tokyo.0711-0712.0717-0719.pdf','2026.Japan.Tokyo.0711-0712.0717-0719.md']);self.assertTrue(all(p.exists() for p in outputs));self.assertTrue((root/'exports/Seven_Ninths_Travel_Brochure.md').exists())
 
 if __name__=='__main__':unittest.main()
-

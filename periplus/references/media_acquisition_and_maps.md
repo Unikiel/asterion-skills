@@ -6,6 +6,19 @@ The reader explicitly requires **genuine visual material physically present in b
 
 Every attraction, nested facility, dining venue, shopping venue and hotel must have at least one correctly identified real photo inside its own illustrated entry. Maintain `ENTRY_CATALOGUE.json` and adjacent hidden markers per `reader_contract.md`; each venue photo manifest record includes reciprocal `entry_ids`. Supplementary photos may have no venue association; genuine ticket/product/floor-plan graphics use `kind: illustration` with source/rights in `photos/`, but cannot substitute for venue photos. Hotel/access maps do not replace hotel photos. Ordinary catalogue cross-references need not duplicate entries, but all new independent recommendations need cards and photos. Audit manuscript tables/run-in mentions manually for unregistered venue cards. Minimum total counts below are supplementary, never a substitute for 100% entry coverage.
 
+## Whole-brochure visual coverage (best effort)
+
+Plan relevant images for every substantive body chapter and topic when gathering evidence. Seek useful variety and more than one image where the subject warrants it. Use real photos as the default for places, objects and scenes; complement them with rights-cleared historical images, source-based diagrams, and readable maps where those communicate something a photo cannot. Place each beside the passage, table or itinerary it supports. Examples:
+
+- Arrival & Departure: stations, platforms, entrances, vehicles, transfer or baggage diagrams.
+- Accommodation: exterior, access, rooms or on-site facilities when relevant.
+- Brief Sketch: historical views, terrain and seasonal landscape, people and daily life, architecture, crafts, cuisine or other topic-specific documentary visuals.
+- Attractions & Schedule and Sightseeing & Adventure: maps, venue photos, excursion scenery and schedule cues tied to the actual day.
+- Delicacy & Shopping: dishes, storefronts, markets, products and craft details.
+- Recommends & Tips: ticket/pass examples, useful signage, visitor services or transit diagrams.
+
+Keep a visual coverage table in `research/QUALITY_REPORT.md`: heading/topic, embedded manifest asset IDs, and a specific reason when a useful illustration could not be sourced or is not warranted. Review all substantive H1/H2 sections and visually useful H3 topics, not just venue cards. Do not force unrelated visuals into the fixed cover, Contents, contact or reference lists, or brief non-applicable entries. Do not repeat a hero image, pad with decorative stock, or treat URLs as images. Keep provenance and rights for every asset. These supplemental targets never relax mandatory venue photos, mandatory maps, or the approved layout.
+
 ## Photos — acquisition
 
 1. Discover genuine destination / attraction / hotel / architecture photos from official tourism/venue sites or reusable repositories (e.g. Wikimedia Commons) and verify that the actual photo depicts the named subject. Prefer original, high resolution >= 700×450. Avoid watermark/stock preview, vague results or mismatched objects. Use genuine photo, not AI-generated imagery.

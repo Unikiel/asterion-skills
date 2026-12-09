@@ -29,6 +29,12 @@ Release output only after it passes all relevant gates. When any required venue 
 - [ ] Accommodation is a factual, illustrated hotel card with contact/access, no default daily-routine filler.
 - [ ] Each photo/caption/heading placement checked after rendering; no orphan captions, distorted images, split rows or unreadable maps.
 
+## Whole-brochure visual review
+
+- [ ] Review all substantive body chapters and topics, including those outside Attractions and Sightseeing & Adventure. Confirm the visual coverage table in `research/QUALITY_REPORT.md` records embedded asset IDs or an evidence-based exception for each topic.
+- [ ] Verify that relevant photos, maps and illustrations are physically present beside the right content in both rendered versions; check captions, legibility, licensing and repetition. Review the distribution by chapter, not just the aggregate image count.
+- [ ] Return to research or composition before release if a substantive chapter is text-only and suitable visuals can reasonably be sourced. A best-effort thematic exception never waives a mandatory venue photo or map.
+
 ## Operational gate
 
 - [ ] Incoming/return transit modes, terminals, station exits, real travel duration, realistic interchange and luggage allowances.
@@ -55,6 +61,14 @@ Release output only after it passes all relevant gates. When any required venue 
 - [ ] Date, time, currency symbols and units consistent.
 - [ ] Default DOCX + PDF deliverables generated and independently checked. PDF actually uses Oswald for English letters, numerals, cover, TOC and header; corresponding DOCX Latin styles declare Oswald. CJK characters are legible and uncorrupted.
 - [ ] `PROJECT.md`/`TASKS.md` accurately reflect outstanding tasks and verified status.
+
+## Download gate (after successful document export)
+
+- Record document quality and download delivery separately. A valid PDF/DOCX on disk is an export, not proof of delivery to the traveler.
+- In ChatGPT or Codex chat, save the audited files through the available native file/Library mechanism in the correct account and workspace. Prefer native attachments in the requesting chat; use verified saved-file links when attachments are not supported. Confirm successful save, matching filenames and nonzero sizes from receipts or a saved-file lookup. For attachments, confirm the attachment send was accepted or visible if the surface exposes that check. If a readback or download check is available, verify the saved copy; do not claim the traveler opened it.
+- If attachment size or format is rejected, try a verified ZIP holding the same audited DOCX and PDF, or attach the two files separately if the bundle is too large. Validate the ZIP by extracting it and checking that the files match the audited exports. Never shrink mandatory maps or change guide content to fit a delivery limit.
+- Never present `sandbox:` URLs that refer only to a local Windows/macOS/Linux path, a temporary workspace link, or a failed upload as a chat download. If no supported persistent handoff succeeds, say which files were exported and which were not delivered. Preserve the exports, and give a plain local folder path only if they were verified on the traveler's own accessible computer. On resume, retry delivery from those existing exports before re-exporting. Do not repeat an upload or send with an uncertain outcome until its receipt or destination has been checked.
+- For CLI-only runs or an explicit local-only request, verify and report the local output directory instead of promising a chat attachment. Keep receipts and local paths out of the brochure itself.
 
 ## Release classification
 
