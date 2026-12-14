@@ -1,4 +1,4 @@
-# Periplus v2.8.4
+# Periplus v2.8.5
 
 Automatically research and publish a complete Seven Ninths Travel Brochure. All skill documentation and bundled examples are English. Traveler requests may be written in Chinese, English, Japanese or any other language. Generated narration defaults to Simplified Chinese (`zh-CN`) and follows an explicitly requested alternative language.
 
@@ -63,7 +63,7 @@ Before FINAL, verify compulsory Skeleton coverage and per-entry photo coverage w
 
 ## v2.6.0 — Release changes (2026-10-15)
 
-- Lock all historical Master Skeleton headings, their spelling and hierarchy; preserve all topical categories and move process-only appendices to private QA files.
+- Lock the current consolidated Master Skeleton headings, their spelling and hierarchy; preserve all topical categories and move process-only appendices to private QA files.
 - Adopt the user-approved spelling `Around Area`; older `Around Aera` is invalid in newly published material.
 - Mandate English-first, Chinese-second venue titles; default Simplified Chinese narrative with optional multilingual passages and Japanese name/pronunciation records.
 - Historical v2.6 pagination (superseded by current requirements): keep H1 chapter page breaks but let H2 flow like the Kobe reference; restore the reference cover and exclude it from running header/footer numbering.
@@ -83,6 +83,10 @@ Before FINAL, verify compulsory Skeleton coverage and per-entry photo coverage w
 - Roll back the Schedule promotion and relocation introduced in v2.8.0: retain Schedule as H2 under Attractions & Schedule after Attractions and the area maps.
 - Preserve mandatory new-page starts for EVERY H1 and H2 in DOCX and PDF; H3 may flow.
 - Restore the original seven-chapter order across template, prompts, exporter and structural checks.
+
+## v2.8.5 - Unique topics and images
+
+Use the consolidated template, keep one full account per topic, and verify actual placements in both formats. Follow `references/delivery_qa.md` for duplicate checks.
 
 ## v2.8.4 - Whole-brochure visuals
 

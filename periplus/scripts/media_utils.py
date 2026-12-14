@@ -7,7 +7,9 @@ This script rejects empty/broken, uncredited, unembedded or remote-only visuals.
 """
 from __future__ import annotations
 from datetime import date
+from collections import Counter
 import hashlib
+from uniqueness import VisualAudit, docx_errors, pdf_errors
 import json
 from pathlib import Path
 import re
@@ -55,6 +57,8 @@ def audit_entry_photo_coverage(project, text, assets):
             # asserting venue coverage. Any asserted links must still be valid.
             if linked is not None and (not isinstance(linked, list) or any(not isinstance(x, str) or not x.strip() for x in linked)):
                 errors.append(f'Photo entry_ids must be a list of valid entry ids: {asset_id}')
+            elif isinstance(linked, list) and len(set(linked)) > 1:
+                errors.append(f'One photograph cannot serve multiple entries: {asset_id}')
             elif isinstance(linked, list) and len(linked) != len(set(linked)):
                 errors.append(f'Photo repeats entry_ids: {asset_id}')
     for entry in entries:
@@ -145,6 +149,10 @@ def audit_media(project, text, request):
     try: used=referenced_files(text)
     except ValueError as ex: errors.append(str(ex)); used=[]
     errors.extend(audit_entry_photo_coverage(project, text, assets))
+    for image, count in Counter(path for _, path in used).items():
+        if count > 1:
+            errors.append(f'Duplicate manuscript image: {image} ({count} placements)')
+    visuals = VisualAudit()
     by_file={}
     for a in assets:
         if not isinstance(a,dict): errors.append('Media record is not an object'); continue
@@ -158,10 +166,13 @@ def audit_media(project, text, request):
         if not file.is_file():errors.append(f'Actual media file missing: {a["file"]}');continue
         if path.suffix.lower() not in ('.jpg','.jpeg','.png'):
             errors.append(f'Media must be PNG/JPEG for reliable PDF export: {a["file"]}');continue
+        if a['file'] in by_file:
+            errors.append(f'Duplicate manifest path: {a["file"]}')
         try:
             from PIL import Image
             with Image.open(file) as im:
                 im.verify()
+            visuals.add(a['file'], file)
             with Image.open(file) as im:
                 w,h=im.size
             minw,minh=(2000,1200) if a['kind']=='map' else (700,450)
@@ -185,6 +196,7 @@ def audit_media(project, text, request):
             if not str(a.get('map_id','')).strip():errors.append(f'Map lacks Map ID: {a["file"]}')
             if not (a.get('map_data_source') or a.get('source_url')):errors.append(f'Map data provenance absent: {a["file"]}')
         by_file[a['file']]=a
+    errors.extend(visuals.errors)
     from publication_policy import audit_final_reference_links
     errors.extend(audit_final_reference_links(text,assets))
     used_set={path for _,path in used}
@@ -274,10 +286,14 @@ def verify_published_media(project, manuscript_path, docx_path, pdf_path):
         digest=hashlib.sha256((project/a['file']).read_bytes()).hexdigest()
         if digest not in medias:missing.append(a['file'])
     if missing:raise RuntimeError(f'Actual images not embedded in DOCX: {missing}')
+    from docx import Document
+    document = Document(docx_path)
+    issues = docx_errors(document, assets, project)
+    if issues:
+        raise RuntimeError('DOCX uniqueness: ' + '; '.join(issues[:12]))
     small=[a for a in assets if a.get('kind')=='photo' and a.get('print_width_cm')]
     if small:
-        from docx import Document
-        doc=Document(docx_path)
+        doc=document
         for asset in small:
             original=(project/asset['file']).read_bytes();widths=[]
             for shape in doc.inline_shapes:
@@ -295,6 +311,9 @@ def verify_published_media(project, manuscript_path, docx_path, pdf_path):
         count=sum(len(p.get_image_info()) for p in pdf)
         if count<len(assets):
             raise RuntimeError(f'PDF seems to be missing actual embedded photos/maps ({count} instances, expected >={len(assets)})')
+        issues = pdf_errors(pdf)
+        if issues:
+            raise RuntimeError('PDF uniqueness: ' + '; '.join(issues[:12]))
         from publication_policy import audit_pdf_map_resolution
         map_errors=audit_pdf_map_resolution(assets,[i for p in pdf for i in p.get_image_info()])
         if map_errors:raise RuntimeError('; '.join(map_errors))

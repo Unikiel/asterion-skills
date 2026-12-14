@@ -86,7 +86,7 @@ references are deferred rather than rewritten blindly. See
 
 ### <a id="skill-periplus"></a>🧭 Periplus
 
-Periplus 2.8.4 researches a destination and writes a complete travel brochure
+Periplus 2.8.5 researches a destination and writes a complete travel brochure
 in the same request. The required inputs are the destination,
 the trip dates, the outbound origin, the return destination, and the outbound
 and return transport. Each leg may be flight, rail, bus, ferry, driving, or a
@@ -105,9 +105,9 @@ Its workflow supports:
 
 - Live research with source URLs, retrieval dates, and uncertainty labels
 - Date-applicable services, with arrival, immigration, baggage, and boarding buffers
-- Every Master Skeleton heading, kept at its original spelling, level, and order
-- A licensed photo card for every attraction, nested facility, shop, restaurant, and hotel
-- Relevant licensed photos and illustrations through the rest of the guide, checked topic by topic
+- Every current Master Skeleton heading, kept at its spelling, level, and order, with one full account for each topic
+- A licensed photo card for every attraction, nested facility, shop, restaurant, and hotel, with each picture placed once
+- Relevant licensed photos and illustrations through the rest of the guide, using a different view when a subject appears again
 - High-resolution Google Maps screenshots for each area map and hotel access map, kept at native resolution in the PDF
 - A bibliography limited to destination and Around Area travel resources, with image-source links kept beside the pictures and in the media manifest
 - Same-day Around Area excursions titled by destination name
@@ -223,6 +223,7 @@ asterion-skills/
         ├── trip_dates.py
         ├── version.py
         ├── validate.py
+        ├── uniqueness.py
         └── test_skill.py
 ```
 
@@ -309,13 +310,13 @@ must contain that skill's folder.
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\bigbang\install_codex.ps1 -Zip .\BigBang_Skill_v3.0.zip
 powershell -ExecutionPolicy Bypass -File .\amber-kernel\install_codex.ps1 -Zip .\Amber_Kernel_Skill_v1.0.zip
-powershell -ExecutionPolicy Bypass -File .\periplus\install_codex.ps1 -Zip .\Periplus_Skill_v2.8.4.zip
+powershell -ExecutionPolicy Bypass -File .\periplus\install_codex.ps1 -Zip .\Periplus_Skill_v2.8.5.zip
 ```
 
 ```bash
 bash ./bigbang/install_codex.sh ./BigBang_Skill_v3.0.zip
 bash ./amber-kernel/install_codex.sh ./Amber_Kernel_Skill_v1.0.zip
-bash ./periplus/install_codex.sh ./Periplus_Skill_v2.8.4.zip
+bash ./periplus/install_codex.sh ./Periplus_Skill_v2.8.5.zip
 ```
 
 Inside this repository, copying the skill folder is the install path. The
@@ -445,14 +446,14 @@ python amber-kernel/scripts/run_tests.py
 
 ## 🧭 Periplus output model
 
-A finished Periplus 2.8.4 run produces a trip project whose public files are named from the year, country, city, and every date period:
+A finished Periplus 2.8.5 run produces a trip project whose public files are named from the year, country, city, and every date period:
 
 - `2026.Japan.Tokyo.0711-0712.0717-0719.docx`
 - `2026.Japan.Tokyo.0711-0712.0717-0719.pdf`
 
 The internal manuscript stays at `exports/Seven_Ninths_Travel_Brochure.md`. A public Markdown copy uses the same date-based filename only when the traveler asks for Markdown.
 
-The guide keeps the historical cover, which carries the Seven Ninths branding and has no running header or footer. Content pages have a clickable three-level contents table with real page numbers, the centered header **Seven Ninths Travel Brochure**, and a current/total page footer. That name stays in the finished brochure. Every level-1 heading starts a new page. A level-2 heading stays on that page when it immediately follows its parent and no visible content comes between them; every other level-2 heading starts a new page. Level-3 headings continue in the page flow. Schedule stays a level-2 heading under Attractions & Schedule, after the attractions and area maps. Venue titles are English first, then Chinese. Each catalogue entry has its own licensed photo. Area maps and hotel access maps are native Google Maps screenshots, and the PDF keeps those pixels. The end-of-guide link list covers destination and Around Area travel resources. Image credits stay beside each picture and in `research/MEDIA_MANIFEST.json`. Substantive chapters also carry relevant licensed photos and illustrations, and `research/QUALITY_REPORT.md` records which asset belongs to each topic. English text uses Oswald. Planning notes and quality reports stay in `research/`. In chat, delivery is a verified attachment or saved file; a local export path is not that download.
+The guide keeps the historical cover, which carries the Seven Ninths branding and has no running header or footer. Content pages have a clickable three-level contents table with real page numbers, the centered header **Seven Ninths Travel Brochure**, and a current/total page footer. That name stays in the finished brochure. Every level-1 heading starts a new page. A level-2 heading stays on that page when it immediately follows its parent and no visible content comes between them; every other level-2 heading starts a new page. Level-3 headings continue in the page flow. Schedule stays a level-2 heading under Attractions & Schedule, after the attractions and area maps. Venue titles are English first, then Chinese. Each catalogue entry has its own licensed photo, and that picture is not reused elsewhere. Each topic is written in full once; later mentions point back to that account. Both the DOCX and the PDF are checked for repeated text and repeated images. Area maps and hotel access maps are native Google Maps screenshots, and the PDF keeps those pixels. The end-of-guide link list covers destination and Around Area travel resources. Image credits stay beside each picture and in `research/MEDIA_MANIFEST.json`. Substantive chapters also carry relevant licensed photos and illustrations, and `research/QUALITY_REPORT.md` records which asset belongs to each topic. English text uses Oswald. Planning notes and quality reports stay in `research/`. In chat, delivery is a verified attachment or saved file; a local export path is not that download.
 
 Working files may include a normalized request, a task record, an evidence ledger, an entry catalogue, and a quality report. A supplied booked hotel is the travel base. Hotel and transport recommendations stay labeled as unbooked.
 
@@ -488,7 +489,8 @@ locked Master Skeleton headings, the Seven Ninths cover and content-page
 header inside the finished brochure, Schedule under Attractions & Schedule, a new
 page for every level-1 heading and for level-2 headings that do not immediately
 follow their parent, source traceability, one licensed
-photo per catalogue entry, relevant visuals through the rest of the
+photo per catalogue entry, one full account per topic, one placement
+per picture, relevant visuals through the rest of the
 guide, native Google Maps screenshots, date-period
 filenames, the DOCX plus PDF completion gate, and a verified chat download
 when the traveler asked in chat. Do not turn a missing

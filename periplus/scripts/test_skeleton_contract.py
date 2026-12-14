@@ -18,11 +18,31 @@ class ImmutableHeadingTests(unittest.TestCase):
     def test_complete_canonical_skeleton_accepted(self):
         self.assertEqual(audit_skeleton(self.good),[])
 
-    def test_missing_historical_variant_is_not_auto_merged(self):
-        for heading in ['Literature & Art','Events','Diet & Cuisine','Railways & Metro','Highway','Metro']:
+    def test_missing_canonical_topic_is_rejected(self):
+        for heading in ['Literature','Art & Craft','Events & Festivals','Diet & Cuisine','Railways & Metro','Roads & Highways','Buses & Taxis']:
             with self.subTest(heading=heading):
                 changed=re.sub(r'^### '+re.escape(heading)+r'$', '### Removed Venue', self.good, flags=re.M)
                 self.assertTrue(any(heading in e for e in audit_skeleton(changed)))
+
+    def test_retired_labels_and_double_headings(self):
+        for section, labels in [('Culture', ('Literature & Art','Art','Delicacy','Events')),
+                                ('Transportation', ('Bus','Bus & Auto','Metro','Railways','Highway','Roads'))]:
+            for label in labels:
+                with self.subTest(label=label):
+                    title = '## ' + section
+                    bad = self.good.replace(title, title + '\n### ' + label + ' \u2014 Legacy', 1)
+                    self.assertTrue(any('Retired topic' in x for x in audit_skeleton(bad)))
+        bad = self.good.replace('### Literature', '### Literature\n### LITERATURE - Alternative')
+        self.assertTrue(any('Duplicate topic' in x for x in audit_skeleton(bad)))
+        self.assertEqual(audit_skeleton(self.good + '\n### Bus\n'), [])
+
+    def test_formatted_and_bilingual_variants(self):
+        for label in ('Literature\uff08\u6587\u5b66\uff09','**Literature** \u2014 Local works','Art\uff5cArts'):
+            bad = self.good.replace('## Culture', '## Culture\n### '+label)
+            self.assertTrue(audit_skeleton(bad))
+        for title in ('History', 'Schedule'):
+            bad = self.good.replace('## '+title, '## '+title+'\n## '+title)
+            self.assertTrue(any('Duplicate heading' in e for e in audit_skeleton(bad)))
 
     def test_approved_around_area_spelling(self):
         bad=self.good.replace('## Around Area','## Around Aera')
@@ -34,8 +54,8 @@ class ImmutableHeadingTests(unittest.TestCase):
         self.assertTrue(any('English' in e for e in audit_skeleton(bad)))
 
     def test_moved_topic_fails_parent_check(self):
-        bad=self.good.replace('### Literature & Art','### Placeholder')+'\n### Literature & Art\n'
-        self.assertTrue(any('Literature & Art' in e for e in audit_skeleton(bad)))
+        bad=self.good.replace('### Art & Craft','### Placeholder')+'\n### Art & Craft\n'
+        self.assertTrue(any('Art & Craft' in e for e in audit_skeleton(bad)))
 
     def test_process_appendix_cannot_be_exported(self):
         bad=self.good+'\n# Appendix / Working Notes\n## Visual Asset Checklist\n'

@@ -56,7 +56,9 @@ Release output only after it passes all relevant gates. When any required venue 
 
 - [ ] No template markers (`[Attraction 1]`, TODO, TBD etc.) remaining in final publication.
 - [ ] Proper local-language place names and unambiguous region/station identity.
-- [ ] Descriptions informative, not repeated stock boilerplate.
+- [ ] Assign one home to each explanation and venue card. Compare the topic list, schedule, tours and venue entries for paraphrased repetition. Keep only the brief identifiers, timings, essential warnings, citations and contact details needed at the point of use.
+- [ ] Review a contact sheet of all photos, illustrations and maps for crops or slight edits. Preserve distinct photos of a place, mandatory venue coverage, full map resolution and credits. Replace repeated mandatory imagery with a different verified view.
+- [ ] Run the final validator and `verify_published_media` after every export. Check repeated or near-identical prose, image paths, pixels and visually similar placements separately within the source, DOCX and PDF. Resolve flagged pairs before release. Matching pictures across the two formats are expected. Record the counts in the private quality report.
 - [ ] Source references functional; clear map/ticket/restaurant data.
 - [ ] Date, time, currency symbols and units consistent.
 - [ ] Default DOCX + PDF deliverables generated and independently checked. PDF actually uses Oswald for English letters, numerals, cover, TOC and header; corresponding DOCX Latin styles declare Oswald. CJK characters are legible and uncorrupted.

@@ -359,10 +359,6 @@
 - Literary Works Associated with the City:
 - Place in Literary History:
 
-### Literature & Art
-
-> A combined category inherited from the Tokyo reference. Avoid duplication if `Literature` and `Art` are already covered separately.
-
 ### Localism
 
 - Local Identity:
@@ -371,14 +367,12 @@
 - Regional Culture:
 - City Character:
 
-### Art
+### Art & Craft
 
 - Visual Arts:
 - Contemporary Art:
 - Public Art:
 - Representative Artists / Art Activities:
-
-### Art & Craft
 
 - Traditional Crafts:
 - Making Techniques:
@@ -397,21 +391,7 @@
 
 ### Museum
 
-#### `[Museum / Gallery / Cultural Facility 1]`
-
-- Summary:
-- Collection / Theme:
-- Address:
-- Opening Hours:
-- Closed Days:
-- Admission:
-- Access:
-- Website:
-- Notes:
-- `[CORRESPONDING VENUE PHOTO]`
-- Photograph Source / License:
-
-#### `[Museum / Gallery / Cultural Facility 2]`
+Summarize the collection themes and differences between institutions. Refer to the illustrated venue entries in Sightseeing & Adventure for hours, fees, photos and access.
 
 ---
 
@@ -427,11 +407,7 @@
 - Access:
 - Tickets / Reservations:
 
-### Events
-
-> A shorter category name inherited from the Tokyo reference; use either this heading or `Events & Festivals`.
-
-### Delicacy
+### Diet & Cuisine
 
 - Signature Local Foods:
 - Sweets:
@@ -440,9 +416,7 @@
 - Local Specialties:
 - Recommended Ways to Enjoy:
 
-### Diet & Cuisine
-
-> A category name inherited from the Tokyo reference; it must each retain their own heading with `Delicacy`.
+- Dining traditions and regional influences:
 
 ### Media
 
@@ -480,49 +454,20 @@
 - Main Interchanges:
 - Operators:
 
-### Highway
+### Roads & Highways
 
-- Expressways:
-- Urban Express Roads:
-- Driving Notes:
-
-### Roads
-
-> The Tokyo reference used `Roads`; combine it with `Highway` or retain both as appropriate.
-
-### Railways
-
-- JR:
-- Private Railways:
-- Shinkansen:
-- Main Hubs:
-- Regional Railways:
+- Local routes, crossings, expressways, parking and driving conditions:
 
 ### Railways & Metro
 
-- JR:
-- Metro / Subway:
-- Private Railway:
-- Main Stations:
-- Transfer Notes:
+- National, regional, private and high-speed rail:
+- Metro routes, interchanges, station exits and accessibility:
+- Ticketing boundaries and visitor routes:
 
-### Metro
+### Buses & Taxis
 
-- Routes:
-- Operators:
-- Ticketing:
-- Main Visitor Routes:
-
-### Bus
-
-- Municipal Buses:
-- Private Buses:
-- Sightseeing Buses:
-- Airport Bus:
-
-### Bus & Auto
-
-> A category inherited from the Nagoya reference; combine `Bus` and automobile transport according to destination conditions.
+- Municipal, private, sightseeing, airport and intercity buses:
+- Taxi ranks, fares, booking and luggage capacity:
 
 ### Ports
 
@@ -1018,7 +963,7 @@
 
 # Structural Coverage Audit
 
-The following inherited modules are the union of the three reference brochures and are all retained in this skeleton:
+Use the following consolidated modules for the private coverage audit:
 
 - `Arrival & Departure`
   - Arrival / Departure
@@ -1037,31 +982,23 @@ The following inherited modules are the union of the three reference brochures a
   - Economy
   - Education
   - Culture
-    - Travel
     - Language & Dialect
+    - Travel
     - Literature
-    - Literature & Art
     - Localism
-    - Art
     - Art & Craft
     - Architecture
     - Museum
-    - Events
     - Events & Festivals
-    - Delicacy
     - Diet & Cuisine
     - Media
     - Sports
     - Subculture
   - Transportation
     - Public Transportation
-    - Highway
-    - Roads
-    - Railways
+    - Roads & Highways
     - Railways & Metro
-    - Metro
-    - Bus
-    - Bus & Auto
+    - Buses & Taxis
     - Ports
     - Ferry
     - Airports

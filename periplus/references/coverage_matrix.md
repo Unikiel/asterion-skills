@@ -18,18 +18,17 @@ The schema is the **union** of three user-authored Seven Ninths brochures. Do no
 | Education | ✓ | ✓ | ✓ | Universities, research and educational heritage |
 | Culture / Travel | ✓ | ✓ | ✓ | Destination's distinctive attractions and landscape |
 | Literature | ✓ | ✓ | ✓ | Literary background and local connections |
-| Literature & Art | separate | separate | ✓ | Alias of merged topic, do not double-count |
 | Language & Dialect | Localism | Localism | ✓ | Language, localism and regional identity |
 | Art & Craft | ✓ | art | contextual | Heritage crafts, contemporary art and workshops |
 | Events & Festivals | ✓ | ✓ | Events | Date-dependent festivals & annual activities |
-| Delicacy / Diet & Cuisine | ✓ | ✓ | ✓ | Regional food traditions; distinct from restaurant directory |
+| Diet & Cuisine | ✓ | ✓ | ✓ | Regional food traditions; distinct from restaurant directory |
 | Media | ✓ | ✓ | ✓ | Media, film and print where relevant |
 | Sports | ✓ | ✓ | ✓ | Clubs, sporting culture and facilities |
 | Architecture | ✓ | ✓ | contextual | Distinct architecture sections where useful |
-| Museum | ✓ | ✓ | ✓ | Museum index and detailed entries |
+| Museum | ✓ | ✓ | ✓ | Museum comparison with pointers to full entries |
 | Subculture | contextual | contextual | ✓ | Gaming, music, anime and related culture |
 | Transportation | ✓ | ✓ | ✓ | Rail, metro, roads, bus, ports, airport as applicable |
-| Highway / Roads | contextual | ✓ | ✓ | Different labels; preserve subject |
+| Roads & Highways | contextual | ✓ | ✓ | Different labels; preserve subject |
 | Public Transportation | contextual | contextual | ✓ | Overview, tickets, rail and bus network |
 | International Exchange | contextual | ✓ | contextual | Diplomatic/city relationships and international heritage |
 | Attractions & Schedule | ✓ | ✓ | ✓ | Maps organized geographically plus day-by-day schedule |
@@ -53,8 +52,8 @@ The schema is the **union** of three user-authored Seven Ninths brochures. Do no
 
 ## Legacy editorial label normalization
 
-- `Railways`, `Railways & Metro`, `Metro`, `Bus & Auto`, `Bus`, `Roads`, `Highway`: preserve the underlying transportation categories; preserve EVERY inherited heading; explain factual absence of services instead of merging labels.
-- `Literature` / `Literature & Art`, `Delicacy` / `Diet & Cuisine`, `Events` / `Events & Festivals` must both retain their distinct historical headings; cross-reference rather than duplicate prose, and NEVER merge or delete a heading without user approval.
+- Use Roads & Highways, Railways & Metro and Buses & Taxis once each. Keep access specifics with the individual venue.
+- Follow the consolidation table in `immutable_skeleton_contract.md`. Use distinct literary, artistic, festival and culinary sections, without alias headings.
 - `Religion`, `International Exchange`, `Subculture`, `Art & Craft`, `Architecture`, `Museum` are NOT optional to silently skip. Keep each section as a visible heading; briefly state factual non-applicability where appropriate, with substantive researched content otherwise. Never replace a missing chapter with a research-status announcement.
 
 ## Editorial and source relationship

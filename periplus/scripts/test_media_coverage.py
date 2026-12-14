@@ -131,12 +131,12 @@ class EntryCoverageTests(unittest.TestCase):
         assets = copy.deepcopy(self.assets); assets[0]['entry_ids'].append('hotel')
         self.assertProblem('reciprocal photo_ids', assets=assets)
 
-    def test_shared_photo_requires_explicit_links_and_embedding_in_each_entry(self):
+    def test_reciprocal_metadata_cannot_authorize_shared_photo(self):
         entries = copy.deepcopy(self.entries)
         for entry in entries: entry['photo_ids'] = ['shared']
         assets = [self.photo('shared', 'museum', 'hotel')]
         text = self.text.replace('museum_photo', 'shared').replace('hotel_photo', 'shared')
-        self.assertEqual(self.audit(text=text, entries=entries, assets=assets), [])
+        self.assertProblem('multiple entries', text=text, entries=entries, assets=assets)
         self.assertProblem('outside its own heading block', entries=entries, assets=assets,
                            text=text.replace('![Hotel](../photos/shared.png)', ''))
 
@@ -170,7 +170,7 @@ class EntryCoverageTests(unittest.TestCase):
             if asset['kind']=='map':
                 asset.update(provider='Google Maps',capture_method='browser_screenshot',capture_url='https://www.google.com/maps/@40,140,16z',viewport_css=[1000,700],device_scale_factor=2,screenshot_pixels=[2000,1400],captured_on='2026-10-15',attribution_visible=True,print_readability_checked=True)
                 size=(2000,1400)
-            Image.new('RGB', size, (70, 90, 120)).save(target)
+            Image.new('RGB', size, (35 * assets.index(asset), 90, 120)).save(target)
             if asset['id'] not in ('museum_photo', 'hotel_photo'):
                 text += f'\n![{asset["id"]}](../{asset["file"]})\n'
         self.audit()  # Write the catalogue; full audit below reads it itself.

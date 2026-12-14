@@ -26,7 +26,7 @@ Full taxonomic skeleton: `../assets/Seven_Ninths_Master_Skeleton.md`.
 - Culture: language/dialect, localism, travel, literature, art & craft, architecture, museums, events & festivals, food, media, sports and subculture.
 - Transportation: public transport, railway/subway, bus, roads/highway, port/ferry and airport as relevant, international exchange where sourced/pertinent.
 
-When a topic has little local relevance, mark `Not applicable — [specific reason]` in the internal coverage audit; do not delete the category from the inherited reference taxonomy. In published prose, retain EVERY original heading exactly, even for overlapping historical labels. Where no local service exists, include one fact-based concise explanation under the preserved heading; never print checklist or QA language.
+When a topic has little local relevance, mark `Not applicable — [specific reason]` in the internal coverage audit; do not delete the category from the inherited reference taxonomy. In published prose, use each current consolidated heading once and keep the scope of its earlier variants. Where no local service exists, include one fact-based concise explanation under the preserved heading; never print checklist or QA language.
 
 ## Entry specifications
 

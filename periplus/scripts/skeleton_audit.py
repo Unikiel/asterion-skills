@@ -8,6 +8,7 @@ separately so procedural material cannot leak into the published brochure.
 from __future__ import annotations
 import argparse
 from collections import Counter
+import unicodedata
 import re
 from pathlib import Path
 
@@ -20,6 +21,50 @@ TOPICS = {
 NOT_PUBLISHED = {'COVER', 'Content', 'Appendix / Working Notes'}
 # Route-mode options are source-data-driven; all other inherited topical headings are compulsory.
 MODE_ONLY = {'Flight', 'Airport Bus', 'Other Transfer', 'Primary Journey', 'Railway'}
+
+
+RETIRED = {
+    'Culture': {'Literature & Art': 'Literature and Art & Craft', 'Art': 'Art & Craft',
+                'Events': 'Events & Festivals', 'Delicacy': 'Diet & Cuisine'},
+    'Transportation': {'Highway': 'Roads & Highways', 'Roads': 'Roads & Highways',
+                       'Railways': 'Railways & Metro', 'Metro': 'Railways & Metro',
+                       'Bus': 'Buses & Taxis', 'Bus & Auto': 'Buses & Taxis'},
+}
+
+
+def title_key(title):
+    title = unicodedata.normalize('NFKC', title).strip().rstrip('#').strip()
+    title = re.sub(r'[*_\x60]', '', title)
+    title = re.split(r'\s+-\s+|\s*[\u2013\u2014|(:]', title, 1)[0]
+    return re.sub(r'\s+', ' ', title.strip()).casefold()
+
+
+def audit_topic_labels(annotated, fixed):
+    errors = []
+    for section, redirects in RETIRED.items():
+        start = fixed.index((2, section)) + 1
+        required = []
+        for level, title in fixed[start:]:
+            if level <= 2:
+                break
+            required.append(title)
+        titles = {title_key(name): name for name in required}
+        aliases = {title_key(name): target for name, target in redirects.items()}
+        found = []
+        for level, title, _, owner, parent in annotated:
+            if level != 3 or not title_is(owner, 'Brief Sketch') or not title_is(parent, section):
+                continue
+            key = title_key(title)
+            if key in aliases:
+                errors.append(f'Retired topic in {section}: {title}. Consolidate under {aliases[key]}')
+            elif key in titles:
+                found.append(titles[key])
+        for name, count in Counter(found).items():
+            if count > 1:
+                errors.append(f'Duplicate topic in {section}: {name} ({count} headings)')
+        if found != sorted(found, key=required.index):
+            errors.append(f'Incorrect topic order in {section}')
+    return errors
 
 
 def get_fixed_headings(template: str | None = None):
@@ -75,6 +120,7 @@ def audit_skeleton(manuscript: str):
         return ['Manuscript is missing Markdown headings']
     # Assess the required hierarchy, not merely whether topic words appear on any page.
     template = SKELETON.read_text(encoding='utf8')
+    fixed = get_fixed_headings(template)
     expected_context = {}
     ancestor_h1 = ancestor_h2 = ''
     for m in re.finditer(r'^(#{1,3})\s+([^\n]+)',template,re.M):
@@ -84,7 +130,7 @@ def audit_skeleton(manuscript: str):
             ancestor_h1, ancestor_h2 = label, ''
         elif lev == 2:
             ancestor_h2 = label
-        for fixed_lvl, fixed_label in get_fixed_headings():
+        for fixed_lvl, fixed_label in fixed:
             if fixed_lvl == lev and (label == fixed_label or (fixed_label.startswith('Map ') and label.startswith(fixed_label + ' '))):
                 expected_context.setdefault((fixed_lvl,fixed_label),(ancestor_h1,ancestor_h2))
     # Precompute the H1/H2 owner of each actual heading.
@@ -94,8 +140,36 @@ def audit_skeleton(manuscript: str):
         if lev == 1: in_h1, in_h2 = name, ''
         elif lev == 2: in_h2 = name
         annotated.append((lev,name,pos,in_h1,in_h2))
-    for lvl, name in get_fixed_headings():
+    errors.extend(audit_topic_labels(annotated, fixed))
+    # Count only within the correct owner. Leg-specific H3s may recur under distinct H2s.
+    counts = Counter()
+    for level, title, _, owner, parent in annotated:
+        if level == 2:
+            counts[(owner, '', title_key(title))] += 1
+        elif level == 3:
+            key = title_key(title)
+            if key == 'transport links' and title_is(parent, 'Useful links'):
+                key = 'transportation'
+            counts[(owner, parent, key)] += 1
+    for (owner, parent, key), count in counts.items():
+        if count > 1 and (2 if not parent else 3, key) in {
+                (level, title_key(name)) for level, name in fixed}:
+            errors.append(f'Duplicate heading under {parent or owner}: {key}')
+    for lvl, name in fixed:
         eligible = [r for r in annotated if r[0] == lvl and title_is(r[1],name)]
+        if lvl == 3 and name == 'Transportation':
+            eligible += [r for r in annotated if r[0] == 3 and title_is(r[1], 'Transport Links')]
+        if name == 'Airport / Station Transfer':
+            # Direction-specific titles distinguish the two legs in the contents.
+            for direction in ('Arrival', 'Departure'):
+                legs = [r for r in annotated if r[0] == 2 and title_is(r[3], 'Arrival & Departure')
+                        and title_is(r[1], direction)]
+                for leg in legs:
+                    matches = [r for r in annotated if r[0] == 3 and r[3:] == leg[3:]
+                               and (title_is(r[1], name) or re.fullmatch(r'.+?\s+(?:to|\u2192)\s+.+', r[1], re.I))]
+                    if len(matches) != 1:
+                        errors.append(f'Expected one {name} under {leg[1]}, found {len(matches)}')
+                    eligible.extend(matches)
         if not eligible:
             errors.append(f'Missing / renamed / wrong-level immutable heading: H{lvl} {name}')
             continue

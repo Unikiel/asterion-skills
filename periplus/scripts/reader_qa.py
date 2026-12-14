@@ -19,7 +19,8 @@ def section(text, title):
 
 
 def audit_reader_text(text, request):
-    errors = []
+    from uniqueness import manuscript_errors
+    errors = manuscript_errors(text)
     # Only narrow policy/process phrases; legitimate logistical explanations remain allowed.
     patterns = [r'(?:\u672c\u624b\u518c|\u672c\u653b\u7565|\u672c\u518c|\u6280\u80fd|skill)\s*(?:\u8981\u6c42|\u89c4\u5b9a|\u5fc5\u987b)[^。\n]*(?:Around Area|\u4e00\u65e5\u5f80\u8fd4|\u540c\u65e5\u5f80\u8fd4|\u56fe\u7247|\u7167\u7247|\u76ee\u5f55)',
                 r'\u4e3a(?:\u4e86)?\u6ee1\u8db3(?:\u672c\u624b\u518c|\u672c\u653b\u7565|\u6280\u80fd|skill)', r'\u672c(?:\u518c|\u624b\u518c)\u53ea(?:\u8003\u8651|\u6536\u5f55)[^。\n]*(?:\u5f80\u8fd4|\u5468\u8fb9)',

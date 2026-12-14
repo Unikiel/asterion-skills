@@ -26,7 +26,8 @@ REQUIRED = (
 )
 TRACKED = ("Administrative Region", "Religion", "International Exchange", "Subculture",
            "Art & Craft", "Architecture", "Museum", "Language & Dialect",
-           "Localism", "Sports", "Media", "Literature", "Events & Festivals")
+           "Localism", "Sports", "Media", "Literature", "Events & Festivals", "Diet & Cuisine",
+           "Roads & Highways", "Railways & Metro", "Buses & Taxis")
 PLACEHOLDERS = (r"\[(?:Attraction|Area|Map|Hotel|Name|Destination|City|Date|YYYY|PHOTO|IMAGE|Restaurant|Store|Tour)[^\]]*\]",
                 r"\b(?:TODO|TBD|TBC)\b", r"REPLACE_WITH", r"(?:\u5728\u6b64\u586b\u5199|\u5f85\u8865\u5145|\u5f85\u7814\u7a76)")
 

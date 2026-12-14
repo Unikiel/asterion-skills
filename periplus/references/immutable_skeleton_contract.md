@@ -2,13 +2,25 @@
 
 ## Source precedence
 
-1. Explicit current traveler instructions are controlling. Ask for consent before changing any locked historical heading. The traveler has approved the typo correction `Around Aera` -> `Around Area`, English-first bilingual titles, and the H1/H2 pagination rule below. Schedule retains its original H2 level and position under Attractions & Schedule; its former promotion and relocation have been rolled back.
+1. Explicit current traveler instructions are controlling. Ask before further changes to locked canonical headings. The traveler has approved the typo correction `Around Aera` -> `Around Area`, English-first bilingual titles, and the H1/H2 pagination rule below. Schedule retains its original H2 level and position under Attractions & Schedule; its former promotion and relocation have been rolled back.
 2. The authoritative heading inventory is `assets/Seven_Ninths_Master_Skeleton.md`, derived from the three historic user brochures and adjusted only for approved corrections.
 3. The Kobe reference is a binding **presentation and coverage exemplar**, not a source for destination facts. A new destination needs independent research. The skill may add more detailed sub-entries, but cannot delete or rename any locked heading.
 
 ## Heading and coverage invariant
 
-- The seven published H1 chapters and ALL fixed topical H2/H3 labels must appear **in the master order and at the master heading level**, with their original English text, including historical variants that may cover related material. Never collapse `Literature` into `Literature & Art`, `Delicacy` into `Diet & Cuisine`, `Events` into `Events & Festivals`, `Railways` into `Railways & Metro`, or `Highway` into `Roads`.
+- Preserve the seven H1 chapters and current fixed H2/H3 labels at their prescribed level and position. Each topic appears once. Merge older drafts according to this table, keeping distinct facts, citations and useful visitor details. The table supersedes historical examples.
+
+| Parent | Older headings or topics | Sole published H3 |
+|---|---|---|
+| Culture | Literature, literary material from Literature & Art | Literature |
+| Culture | Art, visual arts from Literature & Art, Art & Craft | Art & Craft |
+| Culture | Events, Events & Festivals | Events & Festivals |
+| Culture | Delicacy, Diet & Cuisine | Diet & Cuisine |
+| Transportation | Highway, Roads | Roads & Highways |
+| Transportation | Railways, Railways & Metro, Metro | Railways & Metro |
+| Transportation | Bus, Bus & Auto, taxi services | Buses & Taxis |
+
+- Use the same titles in the body, contents and bookmarks. Keep inbound and outbound transfers distinct by direction. A specific origin-to-destination H3 may identify each transfer. Under Useful links, Transport Links may distinguish transport URLs from the city overview. Keep Delicacy & Shopping as a separate chapter for actual establishments.
 - For a category with no local counterpart (e.g., no metro), retain its exact heading and give a short visitor-useful factual description. Do not substitute internal explanations about the skeleton. Do not create fake attractions or services for the sake of a category.
 - Transport-leg-specific fields (Flight, Railway, Airport Bus, Ferry, etc.) are populated only when the actual trip or a viable alternate involves that mode; never invent nonexistent schedules. Arrival and Departure remain mandatory and identify the supplied origin and final endpoint. Preserve their labels, with actual dates substituted.
 - The master Skeleton's working appendices (booking checklist, media checklist, audit) are mandatory **internal records** stored under `research/` and `TASKS.md`; they MUST NEVER appear as content pages, appendices, captions, introduction or editorial narration in the traveler-facing guide.
@@ -18,7 +30,7 @@
 
 ## Image invariant
 
-- EVERY *individually described or recommended* place / attraction / nested attraction / gallery / museum / hotel / restaurant / cafe / bar / shopping mall / shop / market / shopping street needs AT LEAST ONE actual corresponding, identifiable photograph physically embedded directly within its own entry, including food and interior subjects. No image sharing by omission, map substitutions, generic stock photographs, logos, blank frames, source links or illustrative wallpaper.
+- EVERY *individually described or recommended* place / attraction / nested attraction / gallery / museum / hotel / restaurant / cafe / bar / shopping mall / shop / market / shopping street needs AT LEAST ONE actual corresponding, identifiable photograph physically embedded directly within its own entry, including food and interior subjects. No repeated images across placements or entry IDs, map substitutions, generic stock photographs, logos, blank frames, source links or illustrative wallpaper.
 - The entry ledger `research/ENTRY_CATALOGUE.json` and the photo ledger `research/MEDIA_MANIFEST.json` must maintain reciprocal links by entry ID. Run both machine coverage checks and manual page-by-page subject/branch verification; the source must permit the actual intended reuse, and the credit must be retained. One photo cannot prove that a different business or branch is depicted.
 - A geographically accurate source-grounded access/location map must be embedded for each map panel; include hotel and transfer maps separately where required.
 - A missing image, wrong license, broken embedding, absent source, or unverified venue-photo relationship is a **FAIL** preventing final publication. Do not cut venue chapters or hide missing pictures to pass.
